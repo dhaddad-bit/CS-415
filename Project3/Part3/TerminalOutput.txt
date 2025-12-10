@@ -1,0 +1,581 @@
+dhaddad@ix-dev:~/CS-415/Project-3/Part3$ valgrind --leak-check=full ./park -n 10 -c 2 -p 2 -w 1 -r 1 -t 30 -j 3
+==119494== Memcheck, a memory error detector
+==119494== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==119494== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==119494== Command: ./park -n 10 -c 2 -p 2 -w 1 -r 1 -t 30 -j 3
+==119494== 
+- Number of passenger threads: 10
+- Number of cars: 2
+- Capacity per car: 2
+- Car waiting period: 1
+- Car ride duration: 1
+- Park duration: 30 seconds
+- Max ride queue size: 3
+[Time: 1] Passenger 4 entered the park
+[Time: 1] Passenger 4 is exploring the park
+[Time: 1] Passenger 5 entered the park
+[Time: 1] Car 0 invoked load()
+[Time: 1] Passenger 6 entered the park
+[Time: 1] Passenger 6 is exploring the park
+[Time: 1] Passenger 0 entered the park
+[Time: 1] Passenger 0 is exploring the park
+[Time: 1] Passenger 7 entered the park
+[Time: 1] Passenger 2 entered the park
+[Time: 1] Passenger 2 is exploring the park
+[Time: 1] Passenger 7 is exploring the park
+[Time: 1] Passenger 3 entered the park
+[Time: 1] Passenger 3 is exploring the park
+[Time: 1] Passenger 1 entered the park
+[Time: 1] Passenger 1 is exploring the park
+[Time: 1] Passenger 9 entered the park
+[Time: 1] Passenger 9 is exploring the park
+[Time: 1] Passenger 5 is exploring the park
+[Time: 1] Passenger 8 entered the park
+[Time: 1] Passenger 8 is exploring the park
+[Time: 2] Passenger 4 finished exploring, entering the ticket booth
+[Time: 2] Passenger 4 entering the ticket queue
+[Time: 2] Passenger 4 acquired a ticket
+[Time: 2] Passenger 4 has entered the ride queue
+[Time: 2] Passenger 4 is boarding car 0
+[Time: 2] Passenger 2 finished exploring, entering the ticket booth
+[Time: 2] Passenger 2 entering the ticket queue
+[Time: 2] Passenger 2 acquired a ticket
+[Time: 2] Passenger 2 has entered the ride queue
+[Time: 2] Passenger 2 is boarding car 0
+[Time: 2] Car 0 has departed to ride
+[Time: 2] Car 1 invoked load()
+[Monitor][Time: 2] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 8
+  Cars:
+    Car 0: RUNNING (2 onboard)
+    Car 1: LOADING (0 onboard)
+[Time: 3] Car 0 has returned from the ride
+[Time: 3] Car 0 has invoked unload()
+[Time: 3] Passenger 4 unboarded (from car 0)
+[Time: 3] Passenger 4 is exploring the park
+[Time: 3] Passenger 2 unboarded (from car 0)
+[Time: 3] Passenger 2 is exploring the park
+[Time: 4] Passenger 0 finished exploring, entering the ticket booth
+[Time: 4] Passenger 0 entering the ticket queue
+[Time: 4] Passenger 0 acquired a ticket
+[Time: 4] Passenger 0 has entered the ride queue
+[Time: 4] Passenger 0 is boarding car 1
+[Time: 4] Passenger 3 finished exploring, entering the ticket booth
+[Time: 4] Passenger 3 entering the ticket queue
+[Time: 4] Passenger 3 acquired a ticket
+[Time: 4] Passenger 3 has entered the ride queue
+[Time: 4] Passenger 3 is boarding car 1
+[Time: 4] Car 1 has departed to ride
+[Time: 4] Car 0 invoked load()
+[Time: 4] Passenger 2 finished exploring, entering the ticket booth
+[Time: 4] Passenger 2 entering the ticket queue
+[Time: 4] Passenger 2 acquired a ticket
+[Time: 4] Passenger 2 has entered the ride queue
+[Time: 4] Passenger 2 is boarding car 0
+[Monitor][Time: 4] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 7
+  Cars:
+    Car 0: LOADING (1 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 5] Passenger 7 finished exploring, entering the ticket booth
+[Time: 5] Passenger 7 entering the ticket queue
+[Time: 5] Passenger 7 acquired a ticket
+[Time: 5] Passenger 7 has entered the ride queue
+[Time: 5] Passenger 7 is boarding car 0
+[Time: 5] Car 0 has departed to ride
+[Time: 5] Car 1 has returned from the ride
+[Time: 5] Car 1 has invoked unload()
+[Time: 5] Passenger 3 unboarded (from car 1)
+[Time: 5] Passenger 3 is exploring the park
+[Time: 5] Passenger 0 unboarded (from car 1)
+[Time: 5] Passenger 0 is exploring the park
+[Time: 5] Car 1 invoked load()
+[Time: 6] Passenger 6 finished exploring, entering the ticket booth
+[Time: 6] Passenger 6 entering the ticket queue
+[Time: 6] Passenger 6 acquired a ticket
+[Time: 6] Passenger 6 has entered the ride queue
+[Time: 6] Passenger 6 is boarding car 1
+[Time: 6] Passenger 9 finished exploring, entering the ticket booth
+[Time: 6] Passenger 9 entering the ticket queue
+[Time: 6] Passenger 9 acquired a ticket
+[Time: 6] Passenger 9 has entered the ride queue
+[Time: 6] Car 0 has returned from the ride
+[Time: 6] Passenger 9 is boarding car 1
+[Time: 6] Car 1 has departed to ride
+[Time: 6] Car 0 has invoked unload()
+[Time: 6] Passenger 7 unboarded (from car 0)
+[Time: 6] Passenger 7 is exploring the park
+[Time: 6] Passenger 2 unboarded (from car 0)
+[Time: 6] Passenger 2 is exploring the park
+[Time: 6] Car 0 invoked load()
+[Monitor][Time: 6] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 8
+  Cars:
+    Car 0: LOADING (0 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 7] Passenger 5 finished exploring, entering the ticket booth
+[Time: 7] Passenger 5 entering the ticket queue
+[Time: 7] Passenger 5 acquired a ticket
+[Time: 7] Passenger 5 has entered the ride queue
+[Time: 7] Passenger 5 is boarding car 0
+[Time: 7] Car 1 has returned from the ride
+[Time: 7] Car 1 has invoked unload()
+[Time: 7] Passenger 9 unboarded (from car 1)
+[Time: 7] Passenger 9 is exploring the park
+[Time: 7] Passenger 6 unboarded (from car 1)
+[Time: 7] Passenger 6 is exploring the park
+[Time: 8] Car 0 waiting period expired
+[Time: 8] Car 0 has departed to ride
+[Time: 8] Car 1 invoked load()
+[Monitor][Time: 8] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 9
+  Cars:
+    Car 0: RUNNING (1 onboard)
+    Car 1: LOADING (0 onboard)
+[Time: 9] Passenger 1 finished exploring, entering the ticket booth
+[Time: 9] Passenger 1 entering the ticket queue
+[Time: 9] Passenger 1 acquired a ticket
+[Time: 9] Passenger 1 has entered the ride queue
+[Time: 9] Passenger 1 is boarding car 1
+[Time: 9] Car 0 has returned from the ride
+[Time: 9] Car 0 has invoked unload()
+[Time: 9] Passenger 5 unboarded (from car 0)
+[Time: 9] Passenger 5 is exploring the park
+[Time: 10] Car 1 waiting period expired
+[Time: 10] Car 1 has departed to ride
+[Time: 10] Car 0 invoked load()
+[Monitor][Time: 10] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 9
+  Cars:
+    Car 0: LOADING (0 onboard)
+    Car 1: RUNNING (1 onboard)
+[Time: 11] Passenger 8 finished exploring, entering the ticket booth
+[Time: 11] Passenger 8 entering the ticket queue
+[Time: 11] Passenger 8 acquired a ticket
+[Time: 11] Passenger 8 has entered the ride queue
+[Time: 11] Passenger 8 is boarding car 0
+[Time: 11] Car 1 has returned from the ride
+[Time: 11] Car 1 has invoked unload()
+[Time: 11] Passenger 1 unboarded (from car 1)
+[Time: 11] Passenger 1 is exploring the park
+[Time: 11] Passenger 5 finished exploring, entering the ticket booth
+[Time: 11] Passenger 5 entering the ticket queue
+[Time: 11] Passenger 5 acquired a ticket
+[Time: 11] Passenger 5 has entered the ride queue
+[Time: 11] Passenger 5 is boarding car 0
+[Time: 11] Car 1 invoked load()
+[Time: 11] Car 0 has departed to ride
+[Time: 12] Car 0 has returned from the ride
+[Time: 12] Car 0 has invoked unload()
+[Time: 12] Passenger 8 unboarded (from car 0)
+[Time: 12] Passenger 5 unboarded (from car 0)
+[Time: 12] Passenger 8 is exploring the park
+[Time: 12] Passenger 5 is exploring the park
+[Monitor][Time: 12] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 10
+  Cars:
+    Car 0: WAITING (0 onboard)
+    Car 1: LOADING (0 onboard)
+[Time: 13] Passenger 9 finished exploring, entering the ticket booth
+[Time: 13] Passenger 9 entering the ticket queue
+[Time: 13] Passenger 9 acquired a ticket
+[Time: 13] Passenger 9 has entered the ride queue
+[Time: 13] Passenger 9 is boarding car 1
+[Time: 13] Passenger 2 finished exploring, entering the ticket booth
+[Time: 13] Passenger 2 entering the ticket queue
+[Time: 13] Passenger 2 acquired a ticket
+[Time: 13] Passenger 2 has entered the ride queue
+[Time: 13] Passenger 2 is boarding car 1
+[Time: 13] Car 1 has departed to ride
+[Time: 13] Car 0 invoked load()
+[Time: 13] Passenger 4 finished exploring, entering the ticket booth
+[Time: 13] Passenger 4 entering the ticket queue
+[Time: 13] Passenger 4 acquired a ticket
+[Time: 13] Passenger 4 has entered the ride queue
+[Time: 13] Passenger 4 is boarding car 0
+[Time: 14] Passenger 1 finished exploring, entering the ticket booth
+[Time: 14] Passenger 1 entering the ticket queue
+[Time: 14] Passenger 1 acquired a ticket
+[Time: 14] Passenger 1 has entered the ride queue
+[Time: 14] Passenger 1 is boarding car 0
+[Time: 14] Car 0 has departed to ride
+[Time: 14] Car 1 has returned from the ride
+[Time: 14] Car 1 has invoked unload()
+[Time: 14] Passenger 2 unboarded (from car 1)
+[Time: 14] Passenger 2 is exploring the park
+[Time: 14] Passenger 9 unboarded (from car 1)
+[Time: 14] Passenger 9 is exploring the park
+[Time: 14] Car 1 invoked load()
+[Time: 14] Passenger 8 finished exploring, entering the ticket booth
+[Time: 14] Passenger 8 entering the ticket queue
+[Time: 14] Passenger 8 acquired a ticket
+[Time: 14] Passenger 8 has entered the ride queue
+[Time: 14] Passenger 8 is boarding car 1
+[Time: 14] Passenger 3 finished exploring, entering the ticket booth
+[Time: 14] Passenger 3 entering the ticket queue
+[Time: 14] Passenger 3 acquired a ticket
+[Time: 14] Passenger 3 has entered the ride queue
+[Time: 14] Passenger 3 is boarding car 1
+[Time: 14] Car 1 has departed to ride
+[Time: 14] Passenger 0 finished exploring, entering the ticket booth
+[Time: 14] Passenger 0 entering the ticket queue
+[Time: 14] Passenger 0 acquired a ticket
+[Time: 14] Passenger 0 has entered the ride queue
+[Monitor][Time: 14] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   1
+  Passengers exploring: 5
+  Cars:
+    Car 0: RUNNING (2 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 15] Passenger 7 finished exploring, entering the ticket booth
+[Time: 15] Passenger 7 entering the ticket queue
+[Time: 15] Passenger 7 acquired a ticket
+[Time: 15] Passenger 7 has entered the ride queue
+[Time: 15] Car 0 has returned from the ride
+[Time: 15] Car 0 has invoked unload()
+[Time: 15] Passenger 1 unboarded (from car 0)
+[Time: 15] Passenger 4 unboarded (from car 0)
+[Time: 15] Passenger 4 is exploring the park
+[Time: 15] Car 0 invoked load()
+[Time: 15] Passenger 1 is exploring the park
+[Time: 15] Passenger 2 finished exploring, entering the ticket booth
+[Time: 15] Passenger 7 is boarding car 0
+[Time: 15] Passenger 0 is boarding car 0
+[Time: 15] Car 0 has departed to ride
+[Time: 15] Passenger 2 entering the ticket queue
+[Time: 15] Passenger 2 acquired a ticket
+[Time: 15] Passenger 2 has entered the ride queue
+[Time: 15] Car 1 has returned from the ride
+[Time: 15] Car 1 has invoked unload()
+[Time: 15] Passenger 3 unboarded (from car 1)
+[Time: 15] Passenger 8 unboarded (from car 1)
+[Time: 15] Passenger 3 is exploring the park
+[Time: 15] Passenger 8 is exploring the park
+[Time: 15] Car 1 invoked load()
+[Time: 15] Passenger 2 is boarding car 1
+[Time: 16] Passenger 6 finished exploring, entering the ticket booth
+[Time: 16] Passenger 6 entering the ticket queue
+[Time: 16] Passenger 6 acquired a ticket
+[Time: 16] Passenger 6 has entered the ride queue
+[Time: 16] Passenger 6 is boarding car 1
+[Time: 16] Car 1 has departed to ride
+[Time: 16] Car 0 has returned from the ride
+[Time: 16] Car 0 has invoked unload()
+[Time: 16] Passenger 7 unboarded (from car 0)
+[Time: 16] Passenger 0 unboarded (from car 0)
+[Time: 16] Passenger 0 is exploring the park
+[Time: 16] Car 0 invoked load()
+[Time: 16] Passenger 7 is exploring the park
+[Time: 16] Passenger 8 finished exploring, entering the ticket booth
+[Time: 16] Passenger 8 entering the ticket queue
+[Time: 16] Passenger 8 acquired a ticket
+[Time: 16] Passenger 8 has entered the ride queue
+[Time: 16] Passenger 8 is boarding car 0
+[Monitor][Time: 16] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 7
+  Cars:
+    Car 0: LOADING (1 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 17] Car 1 has returned from the ride
+[Time: 17] Car 1 has invoked unload()
+[Time: 17] Passenger 6 unboarded (from car 1)
+[Time: 17] Passenger 6 is exploring the park
+[Time: 17] Passenger 2 unboarded (from car 1)
+[Time: 17] Passenger 2 is exploring the park
+[Time: 17] Car 0 waiting period expired
+[Time: 17] Car 1 invoked load()
+[Time: 17] Car 0 has departed to ride
+[Time: 18] Car 0 has returned from the ride
+[Time: 18] Car 0 has invoked unload()
+[Time: 18] Passenger 8 unboarded (from car 0)
+[Time: 18] Passenger 8 is exploring the park
+[Monitor][Time: 18] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 10
+  Cars:
+    Car 0: WAITING (0 onboard)
+    Car 1: LOADING (0 onboard)
+[Time: 19] Passenger 8 finished exploring, entering the ticket booth
+[Time: 19] Passenger 8 entering the ticket queue
+[Time: 19] Passenger 8 acquired a ticket
+[Time: 19] Passenger 8 has entered the ride queue
+[Time: 19] Passenger 8 is boarding car 1
+[Time: 20] Passenger 9 finished exploring, entering the ticket booth
+[Time: 20] Passenger 9 entering the ticket queue
+[Time: 20] Passenger 9 acquired a ticket
+[Time: 20] Passenger 9 has entered the ride queue
+[Time: 20] Passenger 9 is boarding car 1
+[Time: 20] Car 1 has departed to ride
+[Time: 20] Car 0 invoked load()
+[Time: 20] Passenger 5 finished exploring, entering the ticket booth
+[Time: 20] Passenger 5 entering the ticket queue
+[Time: 20] Passenger 5 acquired a ticket
+[Time: 20] Passenger 5 has entered the ride queue
+[Time: 20] Passenger 5 is boarding car 0
+[Monitor][Time: 20] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 7
+  Cars:
+    Car 0: LOADING (1 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 21] Car 1 has returned from the ride
+[Time: 21] Car 1 has invoked unload()
+[Time: 21] Passenger 9 unboarded (from car 1)
+[Time: 21] Passenger 9 is exploring the park
+[Time: 21] Passenger 8 unboarded (from car 1)
+[Time: 21] Passenger 8 is exploring the park
+[Time: 21] Passenger 7 finished exploring, entering the ticket booth
+[Time: 21] Passenger 7 entering the ticket queue
+[Time: 21] Passenger 7 acquired a ticket
+[Time: 21] Passenger 7 has entered the ride queue
+[Time: 21] Passenger 7 is boarding car 0
+[Time: 21] Car 1 invoked load()
+[Time: 21] Car 0 has departed to ride
+[Time: 22] Passenger 4 finished exploring, entering the ticket booth
+[Time: 22] Passenger 4 entering the ticket queue
+[Time: 22] Passenger 4 acquired a ticket
+[Time: 22] Passenger 4 has entered the ride queue
+[Time: 22] Passenger 6 finished exploring, entering the ticket booth
+[Time: 22] Passenger 4 is boarding car 1
+[Time: 22] Passenger 1 finished exploring, entering the ticket booth
+[Time: 22] Passenger 6 entering the ticket queue
+[Time: 22] Passenger 6 acquired a ticket
+[Time: 22] Passenger 6 has entered the ride queue
+[Time: 22] Passenger 6 is boarding car 1
+[Time: 22] Passenger 1 entering the ticket queue
+[Time: 22] Passenger 1 acquired a ticket
+[Time: 22] Passenger 1 has entered the ride queue
+[Time: 22] Car 1 has departed to ride
+[Time: 22] Car 0 has returned from the ride
+[Time: 22] Car 0 has invoked unload()
+[Time: 22] Passenger 7 unboarded (from car 0)
+[Time: 22] Passenger 5 unboarded (from car 0)
+[Time: 22] Passenger 7 is exploring the park
+[Time: 22] Passenger 5 is exploring the park
+[Time: 22] Car 0 invoked load()
+[Time: 22] Passenger 1 is boarding car 0
+[Monitor][Time: 22] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 7
+  Cars:
+    Car 0: LOADING (1 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 23] Car 1 has returned from the ride
+[Time: 23] Car 1 has invoked unload()
+[Time: 23] Passenger 6 unboarded (from car 1)
+[Time: 23] Passenger 6 is exploring the park
+[Time: 23] Passenger 4 unboarded (from car 1)
+[Time: 23] Passenger 8 finished exploring, entering the ticket booth
+[Time: 23] Passenger 4 is exploring the park
+[Time: 23] Passenger 8 entering the ticket queue
+[Time: 23] Passenger 8 acquired a ticket
+[Time: 23] Passenger 8 has entered the ride queue
+[Time: 23] Passenger 8 is boarding car 0
+[Time: 23] Car 0 has departed to ride
+[Time: 23] Car 1 invoked load()
+[Time: 24] Passenger 0 finished exploring, entering the ticket booth
+[Time: 24] Passenger 0 entering the ticket queue
+[Time: 24] Passenger 0 acquired a ticket
+[Time: 24] Passenger 0 has entered the ride queue
+[Time: 24] Passenger 0 is boarding car 1
+[Time: 24] Car 0 has returned from the ride
+[Time: 24] Car 0 has invoked unload()
+[Time: 24] Passenger 1 unboarded (from car 0)
+[Time: 24] Passenger 8 unboarded (from car 0)
+[Time: 24] Passenger 8 is exploring the park
+[Time: 24] Passenger 1 is exploring the park
+[Time: 24] Passenger 3 finished exploring, entering the ticket booth
+[Time: 24] Passenger 3 entering the ticket queue
+[Time: 24] Passenger 3 acquired a ticket
+[Time: 24] Passenger 3 has entered the ride queue
+[Time: 24] Passenger 3 is boarding car 1
+[Time: 24] Car 1 has departed to ride
+[Time: 24] Car 0 invoked load()
+[Monitor][Time: 24] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 8
+  Cars:
+    Car 0: LOADING (0 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 25] Passenger 6 finished exploring, entering the ticket booth
+[Time: 25] Passenger 6 entering the ticket queue
+[Time: 25] Passenger 6 acquired a ticket
+[Time: 25] Passenger 6 has entered the ride queue
+[Time: 25] Passenger 6 is boarding car 0
+[Time: 25] Car 1 has returned from the ride
+[Time: 25] Car 1 has invoked unload()
+[Time: 25] Passenger 0 unboarded (from car 1)
+[Time: 25] Passenger 3 unboarded (from car 1)
+[Time: 25] Passenger 3 is exploring the park
+[Time: 25] Passenger 0 is exploring the park
+[Time: 26] Passenger 9 finished exploring, entering the ticket booth
+[Time: 26] Passenger 9 entering the ticket queue
+[Time: 26] Passenger 9 acquired a ticket
+[Time: 26] Passenger 9 has entered the ride queue
+[Time: 26] Passenger 9 is boarding car 0
+[Time: 26] Car 1 invoked load()
+[Time: 26] Car 0 has departed to ride
+[Time: 26] Passenger 7 finished exploring, entering the ticket booth
+[Time: 26] Passenger 7 entering the ticket queue
+[Time: 26] Passenger 7 acquired a ticket
+[Time: 26] Passenger 7 has entered the ride queue
+[Time: 26] Passenger 7 is boarding car 1
+[Monitor][Time: 27] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 7
+  Cars:
+    Car 0: RUNNING (2 onboard)
+    Car 1: LOADING (1 onboard)
+[Time: 27] Passenger 2 finished exploring, entering the ticket booth
+[Time: 27] Passenger 2 entering the ticket queue
+[Time: 27] Passenger 2 acquired a ticket
+[Time: 27] Passenger 2 has entered the ride queue
+[Time: 27] Passenger 2 is boarding car 1
+[Time: 27] Car 1 has departed to ride
+[Time: 27] Car 0 has returned from the ride
+[Time: 27] Car 0 has invoked unload()
+[Time: 27] Passenger 6 unboarded (from car 0)
+[Time: 27] Passenger 9 unboarded (from car 0)
+[Time: 27] Passenger 9 is exploring the park
+[Time: 27] Passenger 6 is exploring the park
+[Time: 27] Passenger 8 finished exploring, entering the ticket booth
+[Time: 27] Car 0 invoked load()
+[Time: 27] Passenger 1 finished exploring, entering the ticket booth
+[Time: 27] Passenger 8 entering the ticket queue
+[Time: 27] Passenger 8 acquired a ticket
+[Time: 27] Passenger 8 has entered the ride queue
+[Time: 27] Passenger 1 entering the ticket queue
+[Time: 27] Passenger 1 acquired a ticket
+[Time: 27] Passenger 1 has entered the ride queue
+[Time: 27] Passenger 8 is boarding car 0
+[Time: 27] Passenger 1 is boarding car 0
+[Time: 27] Car 0 has departed to ride
+[Time: 28] Car 1 has returned from the ride
+[Time: 28] Car 1 has invoked unload()
+[Time: 28] Passenger 2 unboarded (from car 1)
+[Time: 28] Passenger 2 is exploring the park
+[Time: 28] Passenger 7 unboarded (from car 1)
+[Time: 28] Car 1 invoked load()
+[Time: 28] Passenger 7 is exploring the park
+[Time: 28] Passenger 9 finished exploring, entering the ticket booth
+[Time: 28] Passenger 9 entering the ticket queue
+[Time: 28] Passenger 9 acquired a ticket
+[Time: 28] Passenger 9 has entered the ride queue
+[Time: 28] Passenger 9 is boarding car 1
+[Time: 28] Car 0 has returned from the ride
+[Time: 28] Car 0 has invoked unload()
+[Time: 28] Passenger 8 unboarded (from car 0)
+[Time: 28] Passenger 8 is exploring the park
+[Time: 28] Passenger 1 unboarded (from car 0)
+[Time: 28] Passenger 1 is exploring the park
+[Time: 28] Passenger 0 finished exploring, entering the ticket booth
+[Time: 28] Passenger 0 entering the ticket queue
+[Time: 28] Passenger 0 acquired a ticket
+[Time: 28] Passenger 0 has entered the ride queue
+[Time: 28] Passenger 0 is boarding car 1
+[Time: 28] Car 0 invoked load()
+[Time: 28] Car 1 has departed to ride
+[Monitor][Time: 29] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 8
+  Cars:
+    Car 0: LOADING (0 onboard)
+    Car 1: RUNNING (2 onboard)
+[Time: 29] Passenger 5 finished exploring, entering the ticket booth
+[Time: 29] Passenger 5 entering the ticket queue
+[Time: 29] Passenger 5 acquired a ticket
+[Time: 29] Passenger 5 has entered the ride queue
+[Time: 29] Passenger 5 is boarding car 0
+[Time: 29] Passenger 1 finished exploring, entering the ticket booth
+[Time: 29] Passenger 1 entering the ticket queue
+[Time: 29] Passenger 1 acquired a ticket
+[Time: 29] Passenger 1 has entered the ride queue
+[Time: 29] Passenger 1 is boarding car 0
+[Time: 29] Car 0 has departed to ride
+[Time: 29] Car 1 has returned from the ride
+[Time: 29] Car 1 has invoked unload()
+[Time: 29] Passenger 9 unboarded (from car 1)
+[Time: 29] Passenger 0 unboarded (from car 1)
+[Time: 29] Passenger 0 is exploring the park
+[Time: 29] Passenger 9 is exploring the park
+[Time: 29] Car 1 invoked load()
+[Time: 30] Car 0 has returned from the ride
+[Time: 30] Car 0 has invoked unload()
+[Time: 30] Passenger 1 unboarded (from car 0)
+[Time: 30] Passenger 1 is exploring the park
+[Time: 30] Passenger 5 unboarded (from car 0)
+[Time: 30] Passenger 5 is exploring the park
+[Time: 30] Passenger 0 finished exploring, entering the ticket booth
+[Time: 30] Passenger 0 entering the ticket queue
+[Time: 30] Passenger 0 acquired a ticket
+[Time: 30] Passenger 0 has entered the ride queue
+[Time: 30] Passenger 0 is boarding car 1
+[Monitor][Time: 31] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 9
+  Cars:
+    Car 0: WAITING (0 onboard)
+    Car 1: LOADING (1 onboard)
+=========== PARK CLOSED ==========
+[Time: 31] Car 1 has departed to ride
+[Time: 31] Passenger 2 finished exploring, entering the ticket booth
+[Time: 32] Car 1 has returned from the ride
+[Time: 32] Car 1 has invoked unload()
+[Time: 32] Passenger 4 finished exploring, entering the ticket booth
+[Time: 32] Passenger 1 finished exploring, entering the ticket booth
+[Monitor][Time: 33] SYSTEM STATE =>
+  Ticket Queue length: 0
+  Ride Queue length:   0
+  Passengers exploring: 9
+  Cars:
+    Car 0: WAITING (0 onboard)
+    Car 1: WAITING (0 onboard)
+[Monitor] Park closed and queues empty. Exiting monitor.
+==119495== 
+==119495== HEAP SUMMARY:
+==119495==     in use at exit: 0 bytes in 0 blocks
+==119495==   total heap usage: 1 allocs, 1 frees, 1,024 bytes allocated
+==119495== 
+==119495== All heap blocks were freed -- no leaks are possible
+==119495== 
+==119495== For lists of detected and suppressed errors, rerun with: -s
+==119495== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+[Time: 33] Passenger 8 finished exploring, entering the ticket booth
+[Time: 35] Passenger 6 finished exploring, entering the ticket booth
+[Time: 35] Passenger 3 finished exploring, entering the ticket booth
+[Time: 37] Passenger 7 finished exploring, entering the ticket booth
+[Time: 38] Passenger 5 finished exploring, entering the ticket booth
+[Time: 38] Passenger 9 finished exploring, entering the ticket booth
+Simulation Complete.
+==119494== 
+==119494== HEAP SUMMARY:
+==119494==     in use at exit: 0 bytes in 0 blocks
+==119494==   total heap usage: 25 allocs, 25 frees, 4,336 bytes allocated
+==119494== 
+==119494== All heap blocks were freed -- no leaks are possible
+==119494== 
+==119494== For lists of detected and suppressed errors, rerun with: -s
+==119494== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+dhaddad@ix-dev:~/CS-415/Project-3/Part3$ 

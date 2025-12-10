@@ -1,0 +1,54 @@
+dhaddad@ix-dev:~$ cd ./CS-415/Project-3/Part1/ && make clean && make 
+rm -f park *.o log*.txt
+gcc -Wall -g -pthread -o park park.c
+dhaddad@ix-dev:~/CS-415/Project-3/Part1$ valgrind --leak-check=full ./park -n 1 -c 1 -p 1 -w 1 -r 1 -t 20 -j 1
+==3415587== Memcheck, a memory error detector
+==3415587== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==3415587== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
+==3415587== Command: ./park -n 1 -c 1 -p 1 -w 1 -r 1 -t 20 -j 1
+==3415587== 
+- Number of passenger threads: 1
+- Number of cars: 1
+- Capacity per car: 1
+- Car waiting period: 1
+- Car ride duration: 1
+- Park duration: 20 seconds
+- Max ride queue size: 1
+[Time: 0] Car 0 invoked load()
+[Time: 0] Passenger 0 entered the park
+[Time: 0] Passenger 0 is exploring the park
+[Time: 4] Passenger 0 finished exploring, entering the ticket booth
+[Time: 4] Passenger 0 entering the ticket queue
+[Time: 5] Passenger 0 acquired a ticket
+[Time: 5] Passenger 0 has entered the ride queue
+[Time: 5] Car 0 is full with 1 passengers
+[Time: 5] Car 0 has departed to ride
+[Time: 5] Passenger 0 is boarding
+[Time: 6] Car 0 has returned from the ride
+[Time: 6] Car 0 has invoked unload()
+[Time: 6] Passenger 0 unboarded
+[Time: 6] Passenger 0 entered the park
+[Time: 6] Passenger 0 is exploring the park
+[Time: 7] Car 0 invoked load()
+[Time: 16] Passenger 0 finished exploring, entering the ticket booth
+[Time: 16] Passenger 0 entering the ticket queue
+[Time: 17] Passenger 0 acquired a ticket
+[Time: 17] Passenger 0 has entered the ride queue
+[Time: 17] Passenger 0 is boarding
+[Time: 17] Car 0 is full with 1 passengers
+[Time: 17] Car 0 has departed to ride
+[Time: 18] Car 0 has returned from the ride
+[Time: 18] Car 0 has invoked unload()
+[Time: 18] Passenger 0 unboarded
+[Time: 18] Passenger 0 entered the park
+[Time: 18] Passenger 0 is exploring the park
+[Time: 19] Car 0 invoked load()
+==3415587== 
+==3415587== HEAP SUMMARY:
+==3415587==     in use at exit: 0 bytes in 0 blocks
+==3415587==   total heap usage: 9 allocs, 9 frees, 2,080 bytes allocated
+==3415587== 
+==3415587== All heap blocks were freed -- no leaks are possible
+==3415587== 
+==3415587== For lists of detected and suppressed errors, rerun with: -s
+==3415587== ERROR SUMMARY: 0 errors from 0 con
